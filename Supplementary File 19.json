@@ -1,0 +1,1126 @@
+[
+  {
+    "collection": "header",
+    "description": "Phage repressors",
+    "version": "Bva1C1G1T1",
+    "date": "Fri July 17 12:00:00 EST 2026",
+    "author": "Jae Sung Cho",
+    "organism": "Bacillus vallismortis 28A4",
+    "genome": "Bacillus vallismortis 28A4",
+    "media": "LB",
+    "temperature": 37,
+    "growth": "Inoculation: Individual colonies in LB media with antibiotics, 3 hours in plate shaker. Dilution: cells dilute ~40-fold into LB media with antibiotics, growth for 3 hours. Induction: cells dilute ~200-fold into LB media with antibiotics. Measurement: flow cytometry, data processing for RPU normalization"
+  },
+  {
+    "collection": "measurement_std",
+    "signal_carrier_units": "RPU",
+    "normalization_instructions": "The following equation converts the median GFP fluorescence to RPU. RPU = (GFP - GFP0)/(GFPRPU - GFP0), where GFPRPU is the median fluorescence of the cells containing the measurement standard circuit",
+    "plasmid description": "mini-ICE plasmid backbone with tetracycline resistance and a GFP expression with tetracycline resistance cassette to be integrated into Bacillus genome using XPORT strain. Upstreaming insulation by terminator DT42. Promoter Pcym, ribozyme RiboJ, RBS GsiB drives a constitutive GFPmut2 expression, with transcriptional termination by B0010 and T0. ",
+    "Plasmid sequence": "<Genbank file>"
+  },
+  {
+    "collection": "logic_constraints",
+    "available_gates": [
+      {
+        "type": "NOR",
+        "max_instances": 7
+      },
+      {
+        "type": "NOT",
+        "max_instances": 2
+      },
+      {
+        "type": "OUTPUT_OR",
+        "max_instances": true
+      }
+    ]
+  },
+  {
+    "collection": "genetic_locations",
+    "locations": [
+      {
+        "symbol": "L1",
+        "locus": [
+          "start:328139",
+          "end:328595"
+        ],
+        "sequence": [
+          "type:file",
+          "ref:Bsu",
+          "data:<GenBank File>"
+        ]
+      }
+    ]
+  },
+  {
+    "collection": "gates",
+    "name": "P1_JR4",
+    "system": "phage_repressor",
+    "group": "JR4_repressor",
+    "regulator": "JR4_repressor",
+    "gate_type": "NOT",
+    "color": "3BA9E0",
+    "model": "P1_JR4_model",
+    "structure": "P1_JR4_structure"
+  },
+  {
+    "collection": "gates",
+    "name": "P1_JR12",
+    "system": "phage_repressor",
+    "group": "JR12_repressor",
+    "regulator": "JR12_repressor",
+    "gate_type": "NOR",
+    "color": "EE2F2B",
+    "model": "P1_JR12_model",
+    "structure": "P1_JR12_structure"
+  },
+  {
+    "collection": "gates",
+    "name": "P1_JR13",
+    "system": "phage_repressor",
+    "group": "JR13_repressor",
+    "regulator": "JR13_repressor",
+    "gate_type": "NOR",
+    "color": "8FC73E",
+    "model": "P1_JR13_model",
+    "structure": "P1_JR13_structure"
+  },
+  {
+    "collection": "gates",
+    "name": "P1_JR14",
+    "system": "phage_repressor",
+    "group": "JR14_repressor",
+    "regulator": "JR14_repressor",
+    "gate_type": "NOR",
+    "color": "E83C96",
+    "model": "P1_JR14_model",
+    "structure": "P1_JR14_structure"
+  },
+  {
+    "collection": "gates",
+    "name": "P1_JR15",
+    "system": "phage_repressor",
+    "group": "JR15_repressor",
+    "regulator": "JR15_repressor",
+    "gate_type": "NOR",
+    "color": "9C53A0",
+    "model": "P1_JR15_model",
+    "structure": "P1_JR15_structure"
+  },
+  {
+    "collection": "gates",
+    "name": "P1_JR16",
+    "system": "phage_repressor",
+    "group": "JR16_repressor",
+    "regulator": "JR16_repressor",
+    "gate_type": "NOT",
+    "color": "F04D23",
+    "model": "P1_JR16_model",
+    "structure": "P1_JR16_structure"
+  },
+  {
+    "collection": "gates",
+    "name": "P1_JR18",
+    "system": "phage_repressor",
+    "group": "JR18_repressor",
+    "regulator": "JR18_repressor",
+    "gate_type": "NOR",
+    "color": "66BC46",
+    "model": "P1_JR18_model",
+    "structure": "P1_JR18_structure"
+  },
+  {
+    "collection": "gates",
+    "name": "P1_JR19",
+    "system": "phage_repressor",
+    "group": "JR19_repressor",
+    "regulator": "JR19_repressor",
+    "gate_type": "NOR",
+    "color": "C24B9C",
+    "model": "P1_JR19_model",
+    "structure": "P1_JR19_structure"
+  },
+  {
+    "collection": "gates",
+    "name": "P1_JR20",
+    "system": "phage_repressor",
+    "group": "JR20_repressor",
+    "regulator": "JR20_repressor",
+    "gate_type": "NOR",
+    "color": "006838",
+    "model": "P1_JR20_model",
+    "structure": "P1_JR20_structure"
+  },
+  {
+    "collection": "models",
+    "name": "P1_JR4_model",
+    "functions": {
+      "response_function": "Hill_response",
+      "input_composition": "linear_input_composition",
+      "toxicity": "P1_JR4_toxicity",
+      "cytometry": "P1_JR4_cytometry"
+    },
+    "parameters": [
+      {
+        "name": "ymax",
+        "value": 0.042,
+        "description": "maximal transcription"
+      },
+      {
+        "name": "ymin",
+        "value": 0.0012,
+        "description": "minimal transcription"
+      },
+      {
+        "name": "K",
+        "value": 0.002,
+        "description": "Dissociation equilibrium constant"
+      },
+      {
+        "name": "n",
+        "value": 2,
+        "description": "Cooperativety"
+      }
+    ]
+  },
+  {
+    "collection": "models",
+    "name": "P1_JR12_model",
+    "functions": {
+      "response_function": "Hill_response",
+      "input_composition": "linear_input_composition",
+      "toxicity": "P1_JR12_toxicity",
+      "cytometry": "P1_JR12_cytometry"
+    },
+    "parameters": [
+      {
+        "name": "ymax",
+        "value": 0.13,
+        "description": "maximal transcription"
+      },
+      {
+        "name": "ymin",
+        "value": 0.0012,
+        "description": "minimal transcription"
+      },
+      {
+        "name": "K",
+        "value": 0.005,
+        "description": "Dissociation equilibrium constant"
+      },
+      {
+        "name": "n",
+        "value": 1.5,
+        "description": "Cooperativety"
+      }
+    ]
+  },
+  {
+    "collection": "models",
+    "name": "P1_JR13_model",
+    "functions": {
+      "response_function": "Hill_response",
+      "input_composition": "linear_input_composition",
+      "toxicity": "P1_JR13_toxicity",
+      "cytometry": "P1_JR13_cytometry"
+    },
+    "parameters": [
+      {
+        "name": "ymax",
+        "value": 0.12,
+        "description": "maximal transcription"
+      },
+      {
+        "name": "ymin",
+        "value": 0.0014,
+        "description": "minimal transcription"
+      },
+      {
+        "name": "K",
+        "value": 0.001,
+        "description": "Dissociation equilibrium constant"
+      },
+      {
+        "name": "n",
+        "value": 1.3,
+        "description": "Cooperativety"
+      }
+    ]
+  },
+  {
+    "collection": "models",
+    "name": "P1_JR14_model",
+    "functions": {
+      "response_function": "Hill_response",
+      "input_composition": "linear_input_composition",
+      "toxicity": "P1_JR14_toxicity",
+      "cytometry": "P1_JR14_cytometry"
+    },
+    "parameters": [
+      {
+        "name": "ymax",
+        "value": 0.044,
+        "description": "maximal transcription"
+      },
+      {
+        "name": "ymin",
+        "value": 0.001,
+        "description": "minimal transcription"
+      },
+      {
+        "name": "K",
+        "value": 0.001,
+        "description": "Dissociation equilibrium constant"
+      },
+      {
+        "name": "n",
+        "value": 1.3,
+        "description": "Cooperativety"
+      }
+    ]
+  },
+  {
+    "collection": "models",
+    "name": "P1_JR15_model",
+    "functions": {
+      "response_function": "Hill_response",
+      "input_composition": "linear_input_composition",
+      "toxicity": "P1_JR15_toxicity",
+      "cytometry": "P1_JR15_cytometry"
+    },
+    "parameters": [
+      {
+        "name": "ymax",
+        "value": 0.012,
+        "description": "maximal transcription"
+      },
+      {
+        "name": "ymin",
+        "value": 0.001,
+        "description": "minimal transcription"
+      },
+      {
+        "name": "K",
+        "value": 0.0003,
+        "description": "Dissociation equilibrium constant"
+      },
+      {
+        "name": "n",
+        "value": 2.7,
+        "description": "Cooperativety"
+      }
+    ]
+  },
+  {
+    "collection": "models",
+    "name": "P1_JR16_model",
+    "functions": {
+      "response_function": "Hill_response",
+      "input_composition": "linear_input_composition",
+      "toxicity": "P1_JR16_toxicity",
+      "cytometry": "P1_JR16_cytometry"
+    },
+    "parameters": [
+      {
+        "name": "ymax",
+        "value": 0.08,
+        "description": "maximal transcription"
+      },
+      {
+        "name": "ymin",
+        "value": 0.002,
+        "description": "minimal transcription"
+      },
+      {
+        "name": "K",
+        "value": 0.0003,
+        "description": "Dissociation equilibrium constant"
+      },
+      {
+        "name": "n",
+        "value": 1.3,
+        "description": "Cooperativety"
+      }
+    ]
+  },
+  {
+    "collection": "models",
+    "name": "P1_JR18_model",
+    "functions": {
+      "response_function": "Hill_response",
+      "input_composition": "linear_input_composition",
+      "toxicity": "P1_JR18_toxicity",
+      "cytometry": "P1_JR18_cytometry"
+    },
+    "parameters": [
+      {
+        "name": "ymax",
+        "value": 0.2,
+        "description": "maximal transcription"
+      },
+      {
+        "name": "ymin",
+        "value": 0.002,
+        "description": "minimal transcription"
+      },
+      {
+        "name": "K",
+        "value": 0.001,
+        "description": "Dissociation equilibrium constant"
+      },
+      {
+        "name": "n",
+        "value": 1.3,
+        "description": "Cooperativety"
+      }
+    ]
+  },
+  {
+    "collection": "models",
+    "name": "P1_JR19_model",
+    "functions": {
+      "response_function": "Hill_response",
+      "input_composition": "linear_input_composition",
+      "toxicity": "P1_JR19_toxicity",
+      "cytometry": "P1_JR19_cytometry"
+    },
+    "parameters": [
+      {
+        "name": "ymax",
+        "value": 0.14,
+        "description": "maximal transcription"
+      },
+      {
+        "name": "ymin",
+        "value": 0.0012,
+        "description": "minimal transcription"
+      },
+      {
+        "name": "K",
+        "value": 0.01,
+        "description": "Dissociation equilibrium constant"
+      },
+      {
+        "name": "n",
+        "value": 1.3,
+        "description": "Cooperativety"
+      }
+    ]
+  },
+  {
+    "collection": "models",
+    "name": "P1_JR20_model",
+    "functions": {
+      "response_function": "Hill_response",
+      "input_composition": "linear_input_composition",
+      "toxicity": "P1_JR20_toxicity",
+      "cytometry": "P1_JR20_cytometry"
+    },
+    "parameters": [
+      {
+        "name": "ymax",
+        "value": 0.6,
+        "description": "maximal transcription"
+      },
+      {
+        "name": "ymin",
+        "value": 0.0048,
+        "description": "minimal transcription"
+      },
+      {
+        "name": "K",
+        "value": 0.006,
+        "description": "Dissociation equilibrium constant"
+      },
+      {
+        "name": "n",
+        "value": 1.8,
+        "description": "Cooperativety"
+      }
+    ]
+  },
+  {
+    "collection": "functions",
+    "name": "Hill_response",
+    "equation": "ymin + (ymax - ymin)*(K^n)/( (x^n) + (K^n))",
+    "variables": [
+      {
+        "name": "x",
+        "map": "#//model/functions/input_composition"
+      },
+      {
+        "name": "ymax",
+        "map": "#//model/parameters/ymax"
+      },
+      {
+        "name": "ymin",
+        "map": "#//model/parameters/ymin"
+      },
+      {
+        "name": "K",
+        "map": "#//model/parameters/K"
+      },
+      {
+        "name": "n",
+        "map": "#//model/parameters/n"
+      }
+    ]
+  },
+  {
+    "collection": "functions",
+    "name": "linear_input_composition",
+    "equation": "x1 + x2",
+    "variables": [
+      {
+        "name": "x1",
+        "map": "#//structure/inputs/in1/model/functions/response_function"
+      },
+      {
+        "name": "x2",
+        "map": "#//structure/inputs/in2/model/functions/response_function"
+      }
+    ]
+  },
+  {
+    "collection": "structures",
+    "name": "P1_JR4_structure",
+    "inputs": [
+      {
+        "name": "in1",
+        "part_type": "promoter"
+      }
+    ],
+    "outputs": [
+      "pJR4"
+    ],
+    "devices": [
+      {
+        "name": "P1_JR4",
+        "components": [
+          "#in1",
+          "P1_JR4_cassette"
+        ]
+      },
+      {
+        "name": "P1_JR4_cassette",
+        "components": [
+          "JR4_a"
+        ]
+      }
+    ]
+  },
+  {
+    "collection": "structures",
+    "name": "P1_JR12_structure",
+    "inputs": [
+      {
+        "name": "in1",
+        "part_type": "promoter"
+      },
+      {
+        "name": "in2",
+        "part_type": "promoter"
+      }
+    ],
+    "outputs": [
+      "pJR12"
+    ],
+    "devices": [
+      {
+        "name": "P1_JR12_a",
+        "components": [
+          "#in1",
+          "P1_JR12_a_cassette"
+        ]
+      },
+      {
+        "name": "P1_JR12_a_cassette",
+        "components": [
+          "JR12_a"
+        ]
+      },
+      {
+        "name": "P1_JR12_b",
+        "components": [
+          "#in2",
+          "P1_JR12_b_cassette"
+        ]
+      },
+      {
+        "name": "P1_JR12_b_cassette",
+        "components": [
+          "JR12_b"
+        ]
+      }
+    ]
+  },
+  {
+    "collection": "structures",
+    "name": "P1_JR13_structure",
+    "inputs": [
+      {
+        "name": "in1",
+        "part_type": "promoter"
+      },
+      {
+        "name": "in2",
+        "part_type": "promoter"
+      }
+    ],
+    "outputs": [
+      "pJR13"
+    ],
+    "devices": [
+      {
+        "name": "P1_JR13_a",
+        "components": [
+          "#in1",
+          "P1_JR13_a_cassette"
+        ]
+      },
+      {
+        "name": "P1_JR13_a_cassette",
+        "components": [
+          "JR13_a"
+        ]
+      },
+      {
+        "name": "P1_JR13_b",
+        "components": [
+          "#in2",
+          "P1_JR13_b_cassette"
+        ]
+      },
+      {
+        "name": "P1_JR13_b_cassette",
+        "components": [
+          "JR13_b"
+        ]
+      }
+    ]
+  },
+  {
+    "collection": "structures",
+    "name": "P1_JR14_structure",
+    "inputs": [
+      {
+        "name": "in1",
+        "part_type": "promoter"
+      },
+      {
+        "name": "in2",
+        "part_type": "promoter"
+      }
+    ],
+    "outputs": [
+      "pJR14"
+    ],
+    "devices": [
+      {
+        "name": "P1_JR14_a",
+        "components": [
+          "#in1",
+          "P1_JR14_a_cassette"
+        ]
+      },
+      {
+        "name": "P1_JR14_a_cassette",
+        "components": [
+          "JR14_a"
+        ]
+      },
+      {
+        "name": "P1_JR14_b",
+        "components": [
+          "#in2",
+          "P1_JR14_b_cassette"
+        ]
+      },
+      {
+        "name": "P1_JR14_b_cassette",
+        "components": [
+          "JR14_b"
+        ]
+      }
+    ]
+  },
+  {
+    "collection": "structures",
+    "name": "P1_JR15_structure",
+    "inputs": [
+      {
+        "name": "in1",
+        "part_type": "promoter"
+      },
+      {
+        "name": "in2",
+        "part_type": "promoter"
+      }
+    ],
+    "outputs": [
+      "pJR15"
+    ],
+    "devices": [
+      {
+        "name": "P1_JR15_a",
+        "components": [
+          "#in1",
+          "P1_JR15_a_cassette"
+        ]
+      },
+      {
+        "name": "P1_JR15_a_cassette",
+        "components": [
+          "JR15_a"
+        ]
+      },
+      {
+        "name": "P1_JR15_b",
+        "components": [
+          "#in2",
+          "P1_JR15_b_cassette"
+        ]
+      },
+      {
+        "name": "P1_JR15_b_cassette",
+        "components": [
+          "JR15_b"
+        ]
+      }
+    ]
+  },
+  {
+    "collection": "structures",
+    "name": "P1_JR16_structure",
+    "inputs": [
+      {
+        "name": "in1",
+        "part_type": "promoter"
+      }
+    ],
+    "outputs": [
+      "pJR16"
+    ],
+    "devices": [
+      {
+        "name": "P1_JR16",
+        "components": [
+          "#in1",
+          "P1_JR16_cassette"
+        ]
+      },
+      {
+        "name": "P1_JR16_cassette",
+        "components": [
+          "JR16_a"
+        ]
+      }
+    ]
+  },
+  {
+    "collection": "structures",
+    "name": "P1_JR18_structure",
+    "inputs": [
+      {
+        "name": "in1",
+        "part_type": "promoter"
+      },
+      {
+        "name": "in2",
+        "part_type": "promoter"
+      }
+    ],
+    "outputs": [
+      "pJR18"
+    ],
+    "devices": [
+      {
+        "name": "P1_JR18_a",
+        "components": [
+          "#in1",
+          "P1_JR18_a_cassette"
+        ]
+      },
+      {
+        "name": "P1_JR18_a_cassette",
+        "components": [
+          "JR18_a"
+        ]
+      },
+      {
+        "name": "P1_JR18_b",
+        "components": [
+          "#in2",
+          "P1_JR18_b_cassette"
+        ]
+      },
+      {
+        "name": "P1_JR18_b_cassette",
+        "components": [
+          "JR18_b"
+        ]
+      }
+    ]
+  },
+  {
+    "collection": "structures",
+    "name": "P1_JR19_structure",
+    "inputs": [
+      {
+        "name": "in1",
+        "part_type": "promoter"
+      },
+      {
+        "name": "in2",
+        "part_type": "promoter"
+      }
+    ],
+    "outputs": [
+      "pJR19"
+    ],
+    "devices": [
+      {
+        "name": "P1_JR19_a",
+        "components": [
+          "#in1",
+          "P1_JR19_a_cassette"
+        ]
+      },
+      {
+        "name": "P1_JR19_a_cassette",
+        "components": [
+          "JR19_a"
+        ]
+      },
+      {
+        "name": "P1_JR19_b",
+        "components": [
+          "#in2",
+          "P1_JR19_b_cassette"
+        ]
+      },
+      {
+        "name": "P1_JR19_b_cassette",
+        "components": [
+          "JR19_b"
+        ]
+      }
+    ]
+  },
+  {
+    "collection": "structures",
+    "name": "P1_JR20_structure",
+    "inputs": [
+      {
+        "name": "in1",
+        "part_type": "promoter"
+      },
+      {
+        "name": "in2",
+        "part_type": "promoter"
+      }
+    ],
+    "outputs": [
+      "pJR20"
+    ],
+    "devices": [
+      {
+        "name": "P1_JR20_a",
+        "components": [
+          "#in1",
+          "P1_JR20_a_cassette"
+        ]
+      },
+      {
+        "name": "P1_JR20_a_cassette",
+        "components": [
+          "JR20_a"
+        ]
+      },
+      {
+        "name": "P1_JR20_b",
+        "components": [
+          "#in2",
+          "P1_JR20_b_cassette"
+        ]
+      },
+      {
+        "name": "P1_JR20_b_cassette",
+        "components": [
+          "JR20_b"
+        ]
+      }
+    ]
+  },
+  {
+    "collection": "parts",
+    "type": "promoter",
+    "name": "pJR4",
+    "dnasequence": "ATGGTTAGGGCCAGAaacttgactaattggatagttttaggcataatgtgtgtaaaacttgacaaattggatagtt"
+  },
+  {
+    "collection": "parts",
+    "type": "cds",
+    "name": "JR4_a",
+    "dnasequence": "agggtgtctcaaggtgcgtaccttgactgatgagtccgaaaggacgaaacacccctctacaaataattttgtttaaGGTACATTAGAAAGGAGGAATGTAATGAAGAAGATTCGCCTTCCCGAAATGATTGACTACTTCCGTAAGGAAAACGGCTGGACTATGAAAGAGTTTGGTGAAAAATTAGGGAAGAGTGAGAGCGCTATTAGCAAGTGGATCAAGGGGGTACGCTCCCCTATGGTAGAGGATTTTGACAAGATGGTGAATTTATTTAACACTGACCCAGAAACCCTGATGTATGGTGCGTCAGATTTATCTACGACGTTGAGCGAAATCAATAAGATTTCGAGCCAACTTGAGGAACCGCGCCAGAAGGTTGTACTGAATACGGCAAATAATCAGCTTGACGAACAAAATCAGGAAAAGAAAAAGGAATCTAAAGTCATCCCTATTAACAAAATCCCAGATGACTTACCACCCTACATTAGTCGCAAAATTCTGGAAAATTTTGTAATGCCGACTAACACTATGGAATACGAAGCTGATGAAGATATGGTGGACGTACCCATCCTTGGGCGCATCGCGGCGGGCCTTCCGCTTGACGCGGTAGAAAACTTTGATGGAACGCGCCCAGTCCCTGCACATTTCCTTTCGAGTGCCCGTGATTACTATTGGCTTATGGTGGACGGCCATTCTATGGAACCTAAGATTCCGTACGGAGCATACGTCTTGATCGAAGCCGTCCCCGATGTGAGCGATGGGACCATTGGTGCCGTCTTATTCCATGATGATTGTCAGGCGACGCTGAAAAAGGTATATCACGAGATCGACTGTTTGCGCTTAGTCTCAATTAACAAAGAATTTAAGGACCAATTCGCCACGCAAGATAATCCAGCTGCAGTGATTGGTCAAGCAGTTAAGGTTGAAATCGACTTGTAACACGCGCCAACCAAACATAGCTGAACATCGCTCGGTACCAAATTCCAGAAAAGAGGCCTCCCGAAAGGGGGGCCTTTTTTCGTTTTGGTCC"
+  },
+  {
+    "collection": "parts",
+    "type": "promoter",
+    "name": "pJR12",
+    "dnasequence": "GACATTGCCGTCGATttgacttgacagccaccgtgtggcataatgtgtgtaacttgacagccacc"
+  },
+  {
+    "collection": "parts",
+    "type": "cds",
+    "name": "JR12_a",
+    "dnasequence": "ctgaagtcgtcaagtgctgtgcttgcacttctgatgaggcagtgatgccgaaacgacctctacaaataattttgtttaaagAAAGGTGGTGAAagACTatgagcggcaaaatccaacacaaagcagtggttccggcccctagccgaataccactcactctcagcgagatcgaagatcttcgcaggaaggggtttaatcagaccgaaatcgcagagctgtatggcgtgactcgacaagcggtgtcgtggcacaagaaaacctacggaggacggttgaccaccaggcagatcgtccagcagaactggccgtgggacacgcggaaacctcacgataagtcgaaggcttttcagaggctccgggatcacggcgagtacatgcgagtgggtagcttccgcacgatgtccgaagataagaagaagcgcctattgtcgtggtggaagatgctccgcgacgacgacttagtgctcgagttcgacccatccatcgagccctacgaaggtatggccggcggcgggttcaggtacgtcccccgaggcatcgaggatgacgatctcctgatccgggtgaacgagcacaccaacctcaccgccgagggtgaactcctctggtcgtggccagacgacatcgaggagcttctctcggagccctaaGAACTGGCTTCACAAGACGCCGAATCATCCGACGAACAATAAGGCCTCCCTAACGGGGGGCCTTTTTTATTGATAACAAAA"
+  },
+  {
+    "collection": "parts",
+    "type": "cds",
+    "name": "JR12_b",
+    "dnasequence": "CTGAAGTCGTCAAGTGCTGTGCTTGCACTTCTGATGAGGCAGTGATGCCGAAACGACCTCTACAAATAATTTTGTTTAAagAAAGGTGGTGAAagACTATGTCTGGTAAAATCCAGCACAAGGCCGTGGTCCCGGCCCCGTCAAGAATCCCTCTTACCCTTTCAGAAATTGAGGACCTGCGGCGGAAGGGTTTTAATCAGACGGAGATCGCAGAGTTGTATGGAGTGACACGTCAAGCGGTTTCATGGCATAAAAAGACCTATGGCGGGCGTTTAACAACCCGGCAGATAGTTCAACAGAATTGGCCGTGGGATACGCGTAAACCGCATGATAAATCCAAAGCATTCCAACGGCTGCGTGACCACGGAGAGTACATGCGGGTAGGATCCTTCAGAACCATGTCAGAAGATAAAAAGAAACGGCTGCTGTCCTGGTGGAAGATGTTGAGAGATGATGATTTAGTATTAGAATTTGACCCATCTATAGAACCTTACGAAGGGATGGCAGGTGGGGGGTTTAGATACGTACCTCGGGGCATAGAGGATGATGATCTTTTGATTAGAGTCAACGAACACACCAACTTAACAGCCGAGGGCGAGCTGTTATGGTCATGGCCTGATGACATCGAAGAATTACTCTCCGAACCGTAAGAACTGGCTTCACAAGACGCCGAATCATCCGACGAACAATAAGGCCTCCCTAACGGGGGGCCTTTTTTATTGATAACAAAA"
+  },
+  {
+    "collection": "parts",
+    "type": "promoter",
+    "name": "pJR13",
+    "dnasequence": "AGTGCAATATGTACGtgaacttatggttcaAGCTACAtgaacttatggttcattgactttatctacaaggtgtggcataatgtgtgtaatgaaccataagttcaAGCTACAtgaaccataagttca"
+  },
+  {
+    "collection": "parts",
+    "type": "cds",
+    "name": "JR13_a",
+    "dnasequence": "AGTTCCAGTCGAAACCTGAAGTGGGTTTCCTGATGAGGCTGTGGAGAGAGCGAAAGCTTTACTCCCGCACAAGCCGAAACTGGAACCTCTACAAATAATTTTGTTTAAttAAAGGTGGTGAAtgACTATGGTTCAGCAAAAAGAGCGCGAAACGTTCTCACAACGCTTGGCCTTAGCTTGTGATAAGGCGGGCTTGCCACTGCATGGCCGTCAGGCCGACTTAGCCGTTCGCCTGAAGGTAACTCCGAAAGCCATTTCAAAATGGTTCAATGGTGAATCAATCCCGCGTAAAGACAAAATGGAGTCCTTGGCGTCAGTGCTTGGGACTACAGCCGCCTACCTTCATGGGTATGCAGACGATGACGGCATTACTGTCAATCACCTTTCGCGCTCGAACGACTACTATCGTGTCGATGTACTGGACGTGCAAGCGAGCGCGGGACCTGGAACGATGGTTAGCAATGAGTTCATTGAAAAGATTCGCGCTATCGAATACACCACGGAACAAGCGCGCATTTTGTTCAATGGTCGTCCTCAGGAATCGGTTAAAGTGATCACAGTGCGCGGGGATTCAATGGAGGGAACAATCAATCCTGGAGATGAGATCTTCGTTGATGTCTCTATTACCTGCTTTGATGGAGATGGCATCTACGTCTTTGTATATGGCAAAACGATGCACGTTAAACGTCTGCAAATGCAAAAGAATCGTCTTGCAGTAATTAGCGACAACGCCGCCTATGATCGTTGGTATATCGAGGAGGGAGAGGAAGAACAGTTGCATATTTTGGCCAAGGTCCTTATTCGCCAGTCTATTGACTACAAGCGTTTCGGATGATACGGTAGCACACCTAGACTATGGGATCTTGATCTAACTAAAAAGGCCGCTCTGCGGCCTTTTTTCTTTTCACTGTAACAACGGAAACCGGCCATTGCGCCGGTTTTTTTTGGCCT"
+  },
+  {
+    "collection": "parts",
+    "type": "cds",
+    "name": "JR13_b",
+    "dnasequence": "AGTTCCAGTCGAAACCTGAAGTGGGTTTCCTGATGAGGCTGTGGAGAGAGCGAAAGCTTTACTCCCGCACAAGCCGAAACTGGAACCTCTACAAATAATTTTGTTTAAttAAAGGTGGTGAAtgACTATGGTCCAGCAGAAAGAACGGGAGACATTTAGCCAACGCCTTGCTTTGGCTTGTGACAAGGCTGGCCTGCCGCTGCATGGGAGACAGGCTGACCTTGCAGTCAGACTTAAAGTTACTCCTAAAGCTATCTCAAAATGGTTTAACGGTGAGAGCATCCCTCGCAAGGACAAAATGGAAAGCTTAGCTTCAGTCCTGGGGACAACAGCAGCGTATTTGCATGGCTACGCAGACGATGACGGGATTACAGTCAACCATTTGAGTCGGTCTAACGATTACTACCGCGTAGATGTCCTGGACGTCCAAGCCTCTGCGGGTCCTGGCACGATGGTGAGTAATGAATTCATTGAAAAAATTCGGGCGATTGAATACACGACGGAACAAGCTAGAATCCTCTTCAATGGCCGTCCGCAGGAAAGCGTAAAAGTGATTACAGTACGGGGTGACAGCATGGAAGGCACAATCAATCCTGGAGATGAAATTTTCGTGGATGTTTCCATCACATGTTTTGACGGTGATGGCATTTATGTGTTTGTGTACGGAAAGACGATGCACGTCAAGCGCTTGCAGATGCAGAAAAATAGACTTGCCGTCATTAGCGATAACGCTGCCTATGATAGATGGTACATCGAGGAAGGTGAGGAGGAACAACTTCACATACTCGCCAAGGTTCTGATAAGACAGTCAATAGATTATAAAAGATTTGGGTGATACGGTAGCACACCTAGACTATGGGATCTTGATCTAACTAAAAAGGCCGCTCTGCGGCCTTTTTTCTTTTCACTGTAACAACGGAAACCGGCCATTGCGCCGGTTTTTTTTGGCCT"
+  },
+  {
+    "collection": "parts",
+    "type": "promoter",
+    "name": "pJR14",
+    "dnasequence": "AAAGGTGCTGAGAGGttgagtaaattgaccttaaaatttatattgacagggtcaaacgacccaagatatatttaaaggg"
+  },
+  {
+    "collection": "parts",
+    "type": "cds",
+    "name": "JR14_a",
+    "dnasequence": "AGTGGTCGTGATCTGAAACTCGATCACCTGATGAGCTCAAGGCAGAGCGAAACCACCTCTACAAATAATTTTGTTTAAGATTAACTAATAAGGGGGCCAAACatgaaagaatttatcggtggcaaggatgttatttctcgcatcatggaagcgtatggttttgcgaatagaagattgttagccgaacatcttggaatgcctcacagtacctttggcacctgggctaaacgcggtttttttcctgctgaattagtcattcgctgcgtgtcagaaacgggcgcaagattggattatgtggcctatggaaatgagccgatttttgataattcagacgatctgaaatattttcatacaataaagctagaaagcggaaaatctttcatagtagaaaataaaccctttcttttgccttacttaccgaatttagacagccgtgaaagttatgacaaagtgtttcgtattgatgaagacaatcacacctactttgcgactagcgattacggcaatttagtggatggcgaatacttcgtcatcgtcgaaaactcccatcttatccgttatatcactgtgttacctgcagggaaaatccgtgtagacggcggcaaattcagttttgaatgtgaattgagtgatattgatgtggtggggaaggtgattttgaagatggagaagatgtaaCCAAACTTCTTCAAGCGTGACAAGCTCGTTAGTTAACCAAAAAGGGGGGATTTTATCTCCCCTTTAATTTTTCCTCGCAGATAGCAAAAAAGCGCCTTTAGGGCGCTTTTTTACATTGGTGG"
+  },
+  {
+    "collection": "parts",
+    "type": "cds",
+    "name": "JR14_b",
+    "dnasequence": "AGTGGTCGTGATCTGAAACTCGATCACCTGATGAGCTCAAGGCAGAGCGAAACCACCTCTACAAATAATTTTGTTTAAGATTAACTAATAAGGGGGCCAAACATGAAAGAATTTATTGGTGGCAAAGATGTAATCTCACGTATCATGGAGGCCTATGGATTTGCGAATCGGAGACTGCTTGCCGAGCATTTGGGAATGCCTCATAGCACATTTGGTACTTGGGCAAAGAGAGGGTTTTTCCCTGCCGAGTTAGTGATTCGGTGCGTAAGCGAGACTGGAGCCCGTCTTGACTACGTCGCATACGGAAATGAGCCTATTTTTGACAATTCTGACGATCTGAAATACTTTCACACTATTAAATTAGAAAGCGGGAAGTCTTTTATTGTTGAGAACAAACCGTTCCTTCTCCCTTATCTGCCGAACCTGGATAGCAGAGAAAGTTATGACAAGGTCTTTCGTATTGACGAAGATAATCACACTTATTTTGCCACATCCGACTACGGCAACCTCGTCGACGGGGAGTATTTTGTCATTGTGGAAAACAGTCATTTAATACGTTACATTACGGTACTCCCTGCGGGCAAAATACGCGTAGATGGTGGTAAGTTTTCATTTGAGTGCGAGCTCAGCGATATTGACGTAGTTGGCAAAGTCATCCTGAAGATGGAGAAGATGTAACCAAACTTCTTCAAGCGTGACAAGCTCGTTAGTTAACCAAAAAGGGGGGATTTTATCTCCCCTTTAATTTTTCCTCGCAGATAGCAAAAAAGCGCCTTTAGGGCGCTTTTTTACATTGGTGG"
+  },
+  {
+    "collection": "parts",
+    "type": "promoter",
+    "name": "pJR15",
+    "dnasequence": "TACCTCTGCCTACAGaatgatacaaaaagtttctaaaaacacttgacgatacttaaagtatcgtttattataataattgttgatacgatatctatcgg"
+  },
+  {
+    "collection": "parts",
+    "type": "cds",
+    "name": "JR15_a",
+    "dnasequence": "AGCTGTCAAGGCGTGTGCTTCGCCTTCTGATGAGCCCGTGAGGGCGAAACAGCCTCTACAAATAATTTTGTTTAAattAAAGGTGGTGAtCTACTatggcatcttcaggaattgggaatcgtttaaaagaattacgaaatatgcaaggcaagacacaagatgaggttgcaaaatcaattggtatcagtagagctcgatattcccatttggaaaacgaacgtaacgaacccgacaatgaactactaaaacttcttgctagctactatgaagtatccactgactatcttcttggaaatagcgaaaagagtcataaatcaccagactgggctactgaagctgatcgtattgatttggacaagttgcttcaatcaaatacgcctatgggatatggcggaatgagtatggcacccgaggataaagaaaaagtccgtaatgttattgaaggcatttattgggatcgtttgaaaaaattacgtgaagaaggaaaaaagtagATCCGTCGCATTTGAGTGGAAGCAACGGCTGCAGACAAAAAAAATGGCGCACAATGTGCGCCATTTTTCACTTCACAGGTACTATTGTTTTGAATTGAAAAGGGCGCTTCGGCGCCCTTTTTGCATTTGTTGACGGCATATATTTGTATATCGAAGCGCCCTGATGGGCGCTTTTTTTATTTAATCGATAACCAGA"
+  },
+  {
+    "collection": "parts",
+    "type": "cds",
+    "name": "JR15_b",
+    "dnasequence": "AGCTGTCAAGGCGTGTGCTTCGCCTTCTGATGAGCCCGTGAGGGCGAAACAGCCTCTACAAATAATTTTGTTTAAattAAAGGTGGTGAtCTACTATGGCTTCAAGTGGGATAGGAAACAGATTAAAAGAGCTTCGGAATATGCAAGGCAAAACCCAGGATGAAGTAGCCAAAAGCATTGGGATTTCTCGCGCTCGCTATTCTCATCTTGAAAATGAACGCAACGAGCCGGACAATGAATTGTTGAAGCTGTTGGCCAGCTACTATGAAGTTAGCACCGATTACCTGCTCGGGAACAGTGAGAAGAGTCACAAGTCACCTGATTGGGCTACTGAAGCAGACCGTATTGATCTTGACAAGCTGTTACAATCAAATACTCCTATGGGATACGGTGGAATGTCTATGGCACCAGAAGATAAAGAAAAAGTACGGAATGTAATTGAGGGTATATATTGGGATAGATTGAAAAAGTTGCGTGAGGAGGGTAAGAAATAGATCCGTCGCATTTGAGTGGAAGCAACGGCTGCAGACAAAAAAAATGGCGCACAATGTGCGCCATTTTTCACTTCACAGGTACTATTGTTTTGAATTGAAAAGGGCGCTTCGGCGCCCTTTTTGCATTTGTTGACGGCATATATTTGTATATCGAAGCGCCCTGATGGGCGCTTTTTTTATTTAATCGATAACCAGA"
+  },
+  {
+    "collection": "parts",
+    "type": "promoter",
+    "name": "pJR16",
+    "dnasequence": "ATGCAGACCTCCATGaaagttcataaatcatgaatttttgtattgacttgattcaaaacaaggtgtaaagtatagttaagttcatgatacgtgaacttgag"
+  },
+  {
+    "collection": "parts",
+    "type": "cds",
+    "name": "JR16_a",
+    "dnasequence": "AGTACTGTCGCCAGACGTGGACCCGGCCTGATGAGTCCGAAAGGACGAAACAGTACCTCTACAAATAATTTTGTTTAAGCTCTTAAGGGGGATTTTAGAATGAAAACCGACACGTCCAACCGCCTCAAGCAAATTATGGCCGAGCGAAACCTTAAGCAGGTAGACATTTTAAACCTGAGCATCCCATTCCAGAAGAAGTTCGGCATTAAACTTTCAAAGAGCACTCTGTCGCAGTACGTCAACAGCGTACAGTCACCAGATCAGAACCGGATTTACCTGCTGGCAAAGACTCTGGGCGTTTCGGAAGCATGGCTGATGGGCTTCGACGTTCCAATGGTTGAGTCGTCCAAGATCGAGAACGACAGCGAAACCATTGAGGAAACCATCACCGTCATGAAGAAGCTTGAGGAACCTCGGCAGAAGGTCGTACTCGACACGGCTAACATACAGCTTAAGGAACAGGAAGAGCAGAACAAGGTAAAGCAGATCGAGGACTATAGGTTGTCTGACGAGTACCTTGAGGAGCAGATTTCTAAGGCCTCTGCTTACGGAGGAGGCCAATTAAATGACAACGACAAGGAGTTCTTCAAGCGCCTTCTTAAGAACACGTTAAAGGAGAAGATAGACAAGGGAGACTTGTAAATAATTCTCTGAAGGTATGCCTCCTACCTTACTCAATAAAAAAGCATGATCTCATTGAAGAGATCATGCTTTTTTTAT"
+  },
+  {
+    "collection": "parts",
+    "type": "promoter",
+    "name": "pJR18",
+    "dnasequence": "GCATGCTCAAGATGTactattgactttgaatttaattcaaggcataatgtgtgtattgaatttaattcaa"
+  },
+  {
+    "collection": "parts",
+    "type": "cds",
+    "name": "JR18_a",
+    "dnasequence": "AGTAGTCACCGGCTGTGCTTGCCGGTCTGATGAGCCTGTGAAGGCGAAACTACCTCTACAAATAATTTTGTTTAAGCTCTTAAGGAGGATTTTAGAatggatttgaataagcaaagaggtagcagaatcgaaagtttgcgagcaagtaaaggtattagtcagcttgaattagcaaaaatgctcgggtataaatccgattcaactatttcaaaatgggagagtggagctagtatcccaacgggtacaaagattgtaaaattagctcaagctttgggaacaactacagactacattctctttggtgataactcagaaaacaatgatggtcagcaaattatctcaaccgacattgatgaaataatagaaaatgccatgatgttcgacggaaaaccattgactgatgatgataagcgtgctatccgtggtattattgcaggttacatgaatagcaaggaaaagtgagaatttatgaatgagagtgaattgcttgaacagttcggcgtttctctttgtgaatttagctctagccagtggactcgagatgggtttctagaccctgttaatcgtgtggtttacatcaatagggatttaccaactgaaagacgtttaaaggtgctactgcacgaattaggtcacttagaacacgaccctaaacaatatgagcgtctgcgagagaaatacgaggctcaagcaaataggaatatgatccatgaactgcttaaaaacgaaaacctagataattttaactacgtccattttatggaaaaatataacctcaccactatttgtgatgagacttttgtgaaaaacgaatacttaaagttaatagaaacttgaAACTTCGTTCTGGTCCTCCTTAGTCCCAATGGAAACACAGAAAAAAGCCCGCACCTGACAGTGCGGGCTTTTTTTTTCGACCAAAGGCTCGGTACCAAATTCCAGAAAAGACACCCGAAAGGGTGTTTTTTCGTTTTGGTCC"
+  },
+  {
+    "collection": "parts",
+    "type": "cds",
+    "name": "JR18_b",
+    "dnasequence": "AGTAGTCACCGGCTGTGCTTGCCGGTCTGATGAGCCTGTGAAGGCGAAACTACCTCTACAAATAATTTTGTTTAAGCTCTTAAGGAGGATTTTAGAATGGACCTGAATAAACAACGCGGATCTCGTATCGAGAGCTTGAGAGCAAGCAAGGGAATCAGCCAACTCGAATTGGCCAAAATGTTGGGCTACAAATCCGATAGCACCATCAGTAAATGGGAGAGCGGCGCGTCCATACCGACTGGTACTAAGATAGTAAAACTGGCACAGGCCTTGGGAACTACGACCGATTACATCCTCTTTGGAGACAACAGCGAAAATAACGACGGCCAGCAAATAATATCTACGGACATTGACGAAATTATAGAAAACGCTATGATGTTTGATGGTAAGCCGCTTACTGATGACGATAAACGCGCGATACGTGGAATTATTGCGGGTTACATGAACAGTAAAGAAAAATGAGAATTTATGAACGAAAGCGAGCTTCTTGAACAATTTGGGGTGAGTCTTTGTGAGTTTTCTTCCTCCCAATGGACGCGTGATGGTTTTCTCGACCCAGTTAATCGGGTTGTTTACATCAATCGGGATCTCCCAACTGAACGGCGGTTGAAGGTTTTACTGCACGAGTTAGGACACTTAGAACATGATCCAAAACAGTATGAGCGTCTTCGGGAAAAATATGAAGCGCAAGCTAATCGCAATATGATCCATGAGTTGCTGAAGAATGAAAATCTCGATAATTTCAATTACGTGCATTTTATGGAAAAATACAACTTAACAACTATTTGCGACGAGACTTTTGTCAAGAACGAATACCTCAAGTTAATCGAAACCTGAAACTTCGTTCTGGTCCTCCTTAGTCCCAATGGAAACACAGAAAAAAGCCCGCACCTGACAGTGCGGGCTTTTTTTTTCGACCAAAGGCTCGGTACCAAATTCCAGAAAAGACACCCGAAAGGGTGTTTTTTCGTTTTGGTCC"
+  },
+  {
+    "collection": "parts",
+    "type": "promoter",
+    "name": "pJR19",
+    "dnasequence": "CTCCACTTGCATTCGttgactttGACGGAAATACAAGgcataatgtgtgtaaGACGGAAATACAAG"
+  },
+  {
+    "collection": "parts",
+    "type": "cds",
+    "name": "JR19_a",
+    "dnasequence": "AGAAGAGGTCGGCACCTGACGTCGGTGTCCTGATGAAGATCCATGACAGGATCGAAACCTCTTCCTCTACAAATAATTTTGTTTAAGGTGGAAGGGGTTTGATCGACatgactgtagggcaaagaatcaaagccattaggaaggaacgtaaattaacccaagtgcaactggctgaaaaagccaatctttcacgttcataccttgcagatattgaaagagatagatacaacccaagcctttccacattagaagcagttgcaggcgcgttgggcattcaggtttctgccattgttggcgaggaaactcttattaaagaagagcaggccgaatataattcaaaagaagaaaaggacattgcaaaacgtatggaggaaataagaaaggacttagaaaaatcggacggtcttagcttttctggagagcccatgagtcaagaagctgttgagtctctcatggaagcgatggagcacatagttcgtcaaacgcaaagaataaataaaaagtacactccaaagaaatatagaaatgacgatcaagaatagCTCGGTACTTGTGATCTCACTGGCAGAGAGAAAAAAGAAGTCTGTTCCCAAATGGGAGCAGGCTTTTTTTGT"
+  },
+  {
+    "collection": "parts",
+    "type": "cds",
+    "name": "JR19_b",
+    "dnasequence": "AGAAGAGGTCGGCACCTGACGTCGGTGTCCTGATGAAGATCCATGACAGGATCGAAACCTCTTCCTCTACAAATAATTTTGTTTAAGGTGGAAGGGGTTTGATCGACATGACTGTAGGGCAGCGCATAAAGGCTATTCGTAAAGAGCGCAAGCTCACGCAAGTCCAACTTGCCGAAAAAGCGAACTTATCCAGATCTTACTTGGCGGACATCGAGCGGGACCGCTATAACCCTTCCCTTTCAACGCTCGAGGCGGTAGCAGGTGCTCTGGGCATACAGGTATCTGCCATAGTCGGGGAGGAAACTCTCATTAAGGAAGAACAGGCAGAATACAACTCAAAGGAGGAGAAGGACATTGCAAAACGGATGGAAGAAATACGCAAGGATCTTGAAAAATCCGACGGGCTTTCTTTCTCAGGAGAGCCTATGTCACAGGAAGCCGTGGAGTCTCTGATGGAGGCTATGGAACACATCGTGAGACAGACACAGCGGATTAATAAGAAATATACCCCTAAGAAATACCGCAATGATGACCAGGAGTAGCTCGGTACTTGTGATCTCACTGGCAGAGAGAAAAAAGAAGTCTGTTCCCAAATGGGAGCAGGCTTTTTTTGT"
+  },
+  {
+    "collection": "parts",
+    "type": "promoter",
+    "name": "pJR20",
+    "dnasequence": "GGTAAGCCAAGCATTggtaaacaacatgtggattttttccatcaccataatgttgactttatctacaaggtgtggcataatgtgtgtaa"
+  },
+  {
+    "collection": "parts",
+    "type": "cds",
+    "name": "JR20_a",
+    "dnasequence": "AGGAGTCAATTAATGTGCTTTTAATTCTGATGAGACGGTGACGTCGAAACTCCCTCTACAAATAATTTTGTTTAAatcAAAGGTGGTGAcCTACTatgagcagcatttctgaaagaattaaatttttactggcaagggaaggcttgaagcagcgggatttggctgaggctttgtcgactagcccacagaccgtcaacaactggataaaaagaGATgcgttaagtcgtgaggcggcgcaacaaatatctgaaaaattcggttattctcttgactggttattaaatggagagggttctccaaagaaggatctggagagcaacatcccgccagagtctgagtggggaactgtcgacgcttgggacaaaaatacccccctacctgacgatgaggtggaagtaccgtttctgaaggatatcgagtttgcgtgtggtgatggacgagtacacgatgaggatcacaacggttttaaattgcgcttttcaaaagcaacgctccgtcgagttggagccaatagtgatggttctggtgtcctgtgttttcctgcatcaggagacagtatggagccagtcattcctgatggtgcaactgtagctgttgatactggtaataagcgagttattgacggcgaactctacgccatcaaccagggagatctgaagcgcatcaagcaactttatcgcaaaccaggcggaaaaattctaatcagaagcattaatcgtgattatgacgacgaagaggccgatgaggcagatgtcgagataatcggttttgtgttctggtactcggtattgcgatatcgccgataaGCCCCTTGTTATCGGATTGGATCTTGACCTTCTTTAAAAAGAAACCTCCGCATTGCGGAGGTTTCGCCTTTTGATACTCTGTCTGAAGTAATTCTTGCCGCAGTGAAAAATGGCGCCCATCGGCGCCATTTTTTTATGCTTCCATTAGAAAGCAAAAAGCCTGCTAGAAAGCAGGCTTTTTTGAATTTGGCTCCTCTGAC"
+  },
+  {
+    "collection": "parts",
+    "type": "cds",
+    "name": "JR20_b",
+    "dnasequence": "AGGAGTCAATTAATGTGCTTTTAATTCTGATGAGACGGTGACGTCGAAACTCCCTCTACAAATAATTTTGTTTAAatcAAAGGTGGTGAcCTACTATGAGTTCAATCTCAGAAAGAATTAAATTCCTGCTGGCCCGTGAGGGGCTGAAGCAACGTGATCTTGCTGAGGCACTCAGCACGAGTCCACAGACCGTAAATAATTGGATAAAACGGGACGCACTGTCTCGCGAGGCTGCGCAGCAGATTTCAGAGAAATTCGGTTATAGCTTAGATTGGCTGTTGAATGGAGAAGGTAGCCCAAAAAAGGATTTGGAGTCTAACATTCCACCGGAGTCCGAGTGGGGAACTGTAGACGCATGGGATAAAAACACGCCGTTGCCTGACGACGAAGTCGAAGTTCCTTTCCTTAAGGATATTGAGTTTGCTTGCGGCGACGGTCGTGTCCATGACGAAGATCATAACGGATTCAAGCTCCGTTTTTCAAAAGCTACCCTCCGTCGCGTTGGCGCAAATAGCGACGGAAGCGGGGTGCTCTGTTTTCCGGCCAGCGGCGACAGCATGGAGCCGGTGATCCCAGACGGTGCTACGGTTGCCGTCGATACAGGAAATAAACGCGTTATCGACGGCGAACTTTACGCAATTAATCAAGGTGATCTCAAGCGTATAAAGCAATTATATCGTAAACCAGGGGGTAAGATCTTGATCCGTTCTATTAACCGTGACTACGATGACGAAGAGGCTGACGAGGCGGACGTGGAGATAATCGGATTCGTTTTTTGGTATAGCGTTCTTCGTTATCGCCGTTAAGCCCCTTGTTATCGGATTGGATCTTGACCTTCTTTAAAAAGAAACCTCCGCATTGCGGAGGTTTCGCCTTTTGATACTCTGTCTGAAGTAATTCTTGCCGCAGTGAAAAATGGCGCCCATCGGCGCCATTTTTTTATGCTTCCATTAGAAAGCAAAAAGCCTGCTAGAAAGCAGGCTTTTTTGAATTTGGCTCCTCTGAC"
+  },
+  {
+    "collection": "parts",
+    "type": "promoter",
+    "name": "P_Cuma",
+    "dnasequence": "taattcagaacgctcggttgccgcaacaaacagacaatctggtctgtttgtattatTTGACTTTATCTACAAGGTGTGGCATAATaacaaacagacaatctggtctgtttgtattat"
+  },
+  {
+    "collection": "parts",
+    "type": "promoter",
+    "name": "P_DPKPGG",
+    "dnasequence": "GTATTGTTCTAGGTGTTGCATTTAAATCTTACATATGTAATACTTTCAAAGAAGAACTAATCCAAAAATTTAAAAATAAAAAATTGGACTAAAA"
+  },
+  {
+    "collection": "parts",
+    "type": "promoter",
+    "name": "P_DVKVGM",
+    "dnasequence": "GCAAATACGACATGATTGCATTTAAATCTTACATATGTAATACTTTCAAAGAAAGAGAAGTTTCCTGTTTTGCGAAATCTTAAAAACAGGAAACTCTTT"
+  },
+  {
+    "collection": "parts",
+    "type": "promoter",
+    "name": "P_GMPRGA",
+    "dnasequence": "TTAGCTCCCCTAGCATTGCATTTAAATCTTACATATGTAATACTTTCAAAGggccatcacttaaatattaggttttaataacatctagtgatcaacttcaaaa"
+  },
+  {
+    "collection": "parts",
+    "type": "promoter",
+    "name": "P_IPTG",
+    "dnasequence": "CAAGAACGTTGCTCGAGGGTAAATGTGAGCACTCACAATTCATTTTGCAAAAGTTGTTGACTTTATCTACAAGGTGTGGCATAATGTGTGTAATTGTGAGCGGATAACAATTAAGCTTTCGGCTG"
+  },
+  {
+    "collection": "parts",
+    "type": "promoter",
+    "name": "P_OTC",
+    "dnasequence": "GTCCAACGAAGTTTCttattaacgttgatataatttaaattttatttgacactctatcattgatagagtacaataaatgt"
+  },
+  {
+    "collection": "parts",
+    "type": "promoter",
+    "name": "P_SASRGA",
+    "dnasequence": "AAGGCTTCCTAACGTTTGCATTTAAATCTTACATATGTAATACTTTCAAAGgggaaagttccaggaattctaaaactgaaaaatgagaacatgggggaatta"
+  },
+  {
+    "collection": "parts",
+    "type": "promoter",
+    "name": "P_Van",
+    "dnasequence": "cggcaagaacgttgctcgagattggatccaaTTTGTTGACTTTATCTACAAGGTGTGGCATAttggatccaat"
+  },
+  {
+    "collection": "parts",
+    "type": "promoter",
+    "name": "P_Xyl",
+    "dnasequence": "aaaaaaaatattgaaaatactgatgaggttatttaagattaaaataagttagtttgtttgggcaacaaactaatgtgcaacttacttacaatatgacataaaatgcatctgtatttgaatttattttt"
+  },
+  {
+    "collection": "parts",
+    "type": "promoter",
+    "name": "P_pC",
+    "dnasequence": "TGACGATTTCCTCATGCACCTGTCCGATCGGACAGTATTACGCAAGAAAATGGTTTGTTATAGTAAATGTAGT"
+  },
+  {
+    "collection": "parts",
+    "type": "cds",
+    "name": "xylR",
+    "dnasequence": "cgtttgttgaactaatgggtgctttagttgaagaataaaagaccacattaaaaaatgtggtcttttgtgtttttttaaaggatttgagcgtagcgaaaaatccttttctttcttatcttgataataagggtaactattgccgatgataagctgtcaaacatgagaattcgataagcttctaggatctttacattttaacgatatctagaaaatgttcaataacaatggaagacattcccagcgccggtgcattcttgcccagggaagacggcaacaattcatagctgttgcctaattggggataaaccctcgacgacacttcacttctaattgagttcaggaccatcgggtgtgattcaatgatgctgttccgtaaaatgatggcctgtggattaaatgtatttagaatgttagtaaggccaattcccagatagaatccgaaattctgtaatgcatttaaggtgccgatatcgttcagatgggcgaggtctatgatatcttgataggacacttttttctcttttgtctgaagagatttgagcaaagccttctctgacgcatacaattcccaacaacctcggtttccgcaactgcatttaggaccattaaagtctattgtcatatggcccatttctccagagaatccgcttaccccgcggtacagatgattgttgataataacaccgatcccgatccctgtgctgatactagcataaataatgttattgtgattttttgccgcaccaaatactttttcgccatacgcgccagcatttgcctcattctcaataaagacaggcacattgaacttctcttgtataaagcttttcaagtcaatatcgcgccagttactgttcggtgtaaaaacgatcttttgatttttatcaatgaggcccggcacacatatgccgataccgataagcccgtacggagattgtggcatacgcgtaataaagtgatgaatcatatcaatcagaatgtctttggtgatttcaggagaattcgattctaaatggtgatgctgatcaagaatgatcgttccttcaaggtctgttaaaatgccgctaatgtaatccaccccgacatctattcctatggagtagccggcctttttattaaagacaagcatgacaggtctacgtccgccgcttgattgtccctgaccgatttcaaatacaaggttttctttcatcagcgtgtttacctgtgatgaaacagttgacttatttaatcccgtcatttcagataattttgctcttgaaataggtgaattcttaagtatttcttttaataataacttttgatttacttttttgacaaaggtttgatctgcgatatccacttcatccactccatttgtataacctttaaattaagttaaaattttttgtgttcagtatgagatttagtacatagcgaatcttacctttattatatctaatgtgttcatgaaaaact"
+  },
+  {
+    "collection": "parts",
+    "type": "cds",
+    "name": "GFP_cassette",
+    "dnasequence": "agctgtcaccggatgtgctttccggtctgatgagtccgtgaggacgaaacagcctctacaaataattttgtttaataaaggaggaattcaaaATGAAAGGAGAAGAACTTTTCactggagttgtcccaattcttgttgaattagatggtgatgttaatgggcacaaattttctgtcagtggagagggtgaaggtgatgcaacatacggaaaacttacccttaaatttatttgcactactggaaaactacctgttccatggccaacacttgtcactactttcgcgtatggtcttcaatgctttgcgagatacccagatcatatgaaacagcatgactttttcaagagtgccatgcccgaaggttatgtacaggaaagaactatatttttcaaagatgacgggaactacaagacacgtgctgaagtcaagtttgaaggtgatacccttgttaatagaatcgagttaaaaggtattgattttaaagaagatggaaacattcttggacacaaattggaatacaactataactcacacaatgtatacatcatggcagacaaacaaaagaatggaatcaaagttaacttcaaaattagacacaacattgaagatggaagcgttcaactagcagaccattatcaacaaaatactccaattggcgatggccctgtccttttaccagacaaccattacctgtccacacaatctaagctttcgaaagatcccaacgaaaagagggaccacatggtccttcttgagtttgtaacagctgctgggattacacatggcatggatgaactatacaaatactagCACGCGCCAACCAAACATAGCTGAACATCGCCGGCTTATCGGTCAGTTTCACCTGATTTACGTAAAAACCCGCTTCGGCGGGTTTTTGCTTTTGGAGGGGCAGAAAGATGAATGACTGTCCACGACGCTATACCCAAAAGAAAAAAAAAAAACCCCGCCCCTGACAGGGCGGGGTTTTTTTT"
+  },
+  {
+    "collection": "parts",
+    "type": "cds",
+    "name": "aeBlue_cassette",
+    "dnasequence": "agctgtcaccggatgtgctttccggtctgatgagtccgtgaggacgaaacagcctctacaaataattttgtttaataaaggaggaattcaaaATGGCTTCATTGGTTAAGAAAGATATGTGCATTAAAATGACAATGGAAGGAACCGTAAACGGTCATCATTTCAAATGCGTAGGAGAAGGGGAGGGCAAACCATTCGAAGGTACGCAAGTAGAAAAAATTAGAATAACAGAAGGGGGACCCTTACCGTTTGCGTATGATATCTTAGCACCTTGCTGCATGTATGGTAGCAAAACATTTATCAAGCACGTGAGCGGCATTCCGGATTATTTTAAAGAATCGTTTCCGGAAGGCTTTACATGGGAACGCACACAGATCTTTGAGGATGGCGGATATCTGACTATACACCAGGACACGAGTCTCCAGGGGAATAATTTTATTTTCAAAGTCAACGTCATCGGCGCAAATTTCCCTGCAAATGGCCCAGTGATGCAGAAAAAAACCGCTGGATGGGAACCTTGTGTTGAGATGCTTTATCCGAGGGACGGCGTCTTATGTGGTCAATCTCTGATGGCCCTAAAGTGTACGGACGGCAACCATCTTACTTCACATCTGCGGACGACATATCGTTCTAGAAAACCGTCCAATGCCGTTAACATGCCTGAATTTCATTTTGGAGATCATCGAATTGAGATTTTGAAGGCTGAACAAGGGAAGTTTTACGAGCAATACGAATCAGCGGTGGCCCGCTACTGTGAGGCGGCACCGAGCAAACTTGGACATCACTGATAACACGCGCCAACCAAACATAGCTGAACATCGCCGGCTTATCGGTCAGTTTCACCTGATTTACGTAAAAACCCGCTTCGGCGGGTTTTTGCTTTTGGAGGGGCAGAAAGATGAATGACTGTCCACGACGCTATACCCAAAAGAAAAAAAAAAAACCCCGCCCCTGACAGGGCGGGGTTTTTTTT"
+  },
+  {
+    "collection": "parts",
+    "type": "cds",
+    "name": "aimP_DPKPGG",
+    "dnasequence": "agctgtcaccggatgtgctttccggtctgatgagtccgtgaggacgaaacagcctctacaaataattttgtttaataaaggaggaattcaaaATGAATAAACGTACTTTTATTTTCGCAATCGTATGTGTTGCTGCAGTTGTAGCAGGGTTTGCATTTGGTAGTGATTTAATGGGAGCTACATATTTGGCTGATCCTAAACCGGGTGGATGACCGGCTTATCGGTCAGTTTCACCTGATTTACGTAAAAACCCGCTTCGGCGGGTTTTTGCTTTTGGAGGGGCAGAAAGATGAATGACTGTCCACGACGCTATACCCAAAAGAAAAAAAAAAAACCCCGCCCCTGACAGGGCGGGGTTTTTTTT"
+  },
+  {
+    "collection": "parts",
+    "type": "cds",
+    "name": "aimP_DVKVGM",
+    "dnasequence": "agctgtcaccggatgtgctttccggtctgatgagtccgtgaggacgaaacagcctctacaaataattttgtttaataaaggaggaattcaaaATGAAAAAATTTACTAAAGTGCTGATTTTAGCCAGCGTTATTCTGTTTGTATCAGGGTACCAAACCACTATGTCAGCAAAAGAAACTGTTTATCAAACTAAAGATGTAAAAGTAGGCATGTAACCGGCTTATCGGTCAGTTTCACCTGATTTACGTAAAAACCCGCTTCGGCGGGTTTTTGCTTTTGGAGGGGCAGAAAGATGAATGACTGTCCACGACGCTATACCCAAAAGAAAAAAAAAAAACCCCGCCCCTGACAGGGCGGGGTTTTTTTT"
+  },
+  {
+    "collection": "parts",
+    "type": "cds",
+    "name": "aimP_SASRGA",
+    "dnasequence": "agctgtcaccggatgtgctttccggtctgatgagtccgtgaggacgaaacagcctctacaaataattttgtttaataaaggaggaattcaaaATGAAGAAAATTTACTTCGGTCTTGTTATTTTACTTGCATTAGCTGTTGGTTTCGTAAGTGGTCAACAATCTGTTGAAACTGCAAGTGGAGATGTTACAGTAGCCTCTGCTAGTCGTGGGGCGTAACCGGCTTATCGGTCAGTTTCACCTGATTTACGTAAAAACCCGCTTCGGCGGGTTTTTGCTTTTGGAGGGGCAGAAAGATGAATGACTGTCCACGACGCTATACCCAAAAGAAAAAAAAAAAACCCCGCCCCTGACAGGGCGGGGTTTTTTTT"
+  },
+  {
+    "collection": "parts",
+    "type": "cds",
+    "name": "mApple3_cassette",
+    "dnasequence": "agctgtcaccggatgtgctttccggtctgatgagtccgtgaggacgaaacagcctctacaaataattttgtttaataaaggaggaattcaaaatggtaagcaaaggcgaagaaaataatatggccattataaaagaatttatgagatttaaggtacatatggagggatctgttaatgggcatgaattcgaaatcgaaggtgagggcgaggggcgtccgtatgaagcgtttcaaaccgctaagctaaaagtgacaaaaggtggcccgctgccgttcgcttgggatatcctgtcccctcagttcatgtatgggtcgaaggtctacattaaacacccagcggatatccccgattactttaaactgagttttcctgaaggttttaggtgggaacgcgtcatgaacttcgaagatggcgggattattcatgttaaccaggattcatcacttcaagacggagtttttatttacaaagttaagcttagaggtacgaactttccatcagacggccctgtaatgcagaagaagacaatgggatgggaagcatccgaggagcggatgtatccggaagacggcgcattaaaaagcgaaatcaaaaagcgacttaaattgaaagatggcggacattatgcagctgaggtcaaaactacctataaagccaaaaaaccggtgcaactccctggcgcctatatcgtcgatattaaattggatatagtgagccataatgaggactatacgattgtggaacaatatgaacgcgcggaaggacgtcactctacaggaggaatggacgagttatacaaataaCACGCGCCAACCAAACATAGCTGAACATCGCCGGCTTATCGGTCAGTTTCACCTGATTTACGTAAAAACCCGCTTCGGCGGGTTTTTGCTTTTGGAGGGGCAGAAAGATGAATGACTGTCCACGACGCTATACCCAAAAGAAAAAAAAAAAACCCCGCCCCTGACAGGGCGGGGTTTTTTTT"
+  },
+  {
+    "collection": "device_rules",
+    "rules": {
+      "function": "AND",
+      "rules": [
+        "ALL_FORWARD"
+      ]
+    }
+  },
+  {
+    "collection": "circuit_rules",
+    "rules": {
+      "function": "AND",
+      "rules": [
+        "STARTSWITH L1",
+        "ALL_FORWARD"
+      ]
+    }
+  }
+]
